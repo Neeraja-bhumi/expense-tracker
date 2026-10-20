@@ -27,15 +27,6 @@ A responsive personal finance dashboard built with React and Vite. Track income 
 - Vitest for unit tests; ESLint for linting
 - GitHub Actions for continuous integration
 
-## Screenshots
-
-Add screenshots of your running application to `public/screenshots/` and embed them here. Example:
-
-```md
-![Dashboard](public/screenshots/dashboard.png)
-![Transactions](public/screenshots/transactions.png)
-```
-
 ## Requirements
 
 - Node.js 20.19+ or 22.12+ recommended (use a current LTS release).
@@ -44,7 +35,7 @@ Add screenshots of your running application to `public/screenshots/` and embed t
 ## Installation and local development
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
+git clone <https://github.com/ShivendraBais/expense-tracker>
 cd expense-tracker
 npm install
 npm run dev
@@ -133,7 +124,3 @@ No deployment is configured by this repository until you connect it to a hosting
 - Optional authenticated backend and encrypted cloud sync.
 - End-to-end and accessibility automation tests.
 - Add real project screenshots and a hosted live demo link.
-
-## License
-
-MIT. Replace `[Your Name]` in `LICENSE` with your name or GitHub profile name before publishing.

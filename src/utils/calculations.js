@@ -1,0 +1,11 @@
+export const validAmount = (amount) => Number.isFinite(Number(amount)) && Number(amount) > 0;
+export const totalByType = (transactions, type) => transactions.filter(t => t.type === type).reduce((sum, t) => sum + Math.round(Number(t.amount) * 100), 0) / 100;
+export const totalIncome = (transactions) => totalByType(transactions, 'income');
+export const totalExpenses = (transactions) => totalByType(transactions, 'expense');
+export const currentBalance = (transactions) => Math.round((totalIncome(transactions) - totalExpenses(transactions)) * 100) / 100;
+export const categoryTotals = (transactions, type = 'expense') => transactions.filter(t => t.type === type).reduce((out, t) => { out[t.category] = Math.round(((out[t.category] || 0) + Number(t.amount)) * 100) / 100; return out; }, {});
+export const inMonth = (date, month) => String(date || '').slice(0, 7) === month;
+export const monthlyTransactions = (transactions, month) => transactions.filter(t => inMonth(t.date, month));
+export const budgetUtilization = (spent, budget) => Number(budget) > 0 ? Math.min(100, Math.round(Number(spent) / Number(budget) * 100)) : 0;
+export const savingsRate = (transactions) => { const income = totalIncome(transactions); return income > 0 ? Math.round((income - totalExpenses(transactions)) / income * 1000) / 10 : 0; };
+export const filterByDateRange = (transactions, start, end) => transactions.filter(t => (!start || t.date >= start) && (!end || t.date <= end));

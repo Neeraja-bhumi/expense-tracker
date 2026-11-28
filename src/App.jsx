@@ -253,7 +253,7 @@ function AppShell() {
         </div>
         <div className="workspace-label">WORKSPACE</div>
         <nav className="side-nav">
-          {navItems.map(({ to, label}) => (
+          {navItems.map(({ to, label, icon: Icon }) => (
             <NavLink
               end={to === "/"}
               key={to}
@@ -453,7 +453,7 @@ function AppShell() {
     </div>
   );
 }
-function SectionTitle({ title, subtitle, action }) {
+function SectionHeading({ title, subtitle, action }) {
   return (
     <div className="section-heading">
       <div>
@@ -464,7 +464,7 @@ function SectionTitle({ title, subtitle, action }) {
     </div>
   );
 }
-function SummaryCard({ title, value, tone, hint, trend }) {
+function SummaryCard({ title, value, tone, hint, trend, icon: IconComponent }) {
   return (
     <article className="summary-card">
       <div className="summary-top">
@@ -579,7 +579,7 @@ function Dashboard({
       </div>
       <div className="dashboard-grid">
         <section className="panel spending-panel">
-          <SectionTitle
+          <SectionHeading
             title="Income vs. expenses"
             subtitle="A six-month snapshot"
             action={
@@ -650,7 +650,7 @@ function Dashboard({
           </div>
         </section>
         <section className="panel category-panel">
-          <SectionTitle
+          <SectionHeading
             title="Where it goes"
             subtitle="Expense breakdown"
             action={
@@ -725,7 +725,7 @@ function Dashboard({
       </div>
       <div className="dashboard-grid lower-grid">
         <section className="panel recent-panel">
-          <SectionTitle
+          <SectionHeading
             title="Recent transactions"
             subtitle="Your latest activity"
             action={
@@ -759,7 +759,7 @@ function Dashboard({
           )}
         </section>
         <section className="panel budget-panel">
-          <SectionTitle
+          <SectionHeading
             title="Monthly budget"
             subtitle="Keep your spending on track"
             action={
@@ -822,7 +822,7 @@ function Dashboard({
     </>
   );
 }
-function EmptyState({title, text, action }) {
+function EmptyState({ icon: Icon, title, text, action }) {
   return (
     <div className="empty-state">
       <div className="empty-icon">
@@ -1251,7 +1251,7 @@ function Budgets({ month, monthTx, budgets, setBudgets, currency, notify }) {
         </section>
       </div>
       <section className="panel category-budgets-list">
-        <SectionTitle
+        <SectionHeading
           title="Your category limits"
           subtitle={`Spending status for ${monthLabel(month)}`}
         />
@@ -1410,7 +1410,7 @@ function Analytics({ transactions, monthTx, month, currency }) {
         </article>
       </div>
       <section className="panel analytics-chart-panel">
-        <SectionTitle
+        <SectionHeading
           title="Cash flow over time"
           subtitle="Monthly income, expenses and savings"
         />
@@ -1475,7 +1475,7 @@ function Analytics({ transactions, monthTx, month, currency }) {
       </section>
       <div className="dashboard-grid analytics-bottom">
         <section className="panel">
-          <SectionTitle
+          <SectionHeading
             title="Category breakdown"
             subtitle="Where this month's expenses went"
           />
@@ -1512,7 +1512,7 @@ function Analytics({ transactions, monthTx, month, currency }) {
           )}
         </section>
         <section className="panel">
-          <SectionTitle
+          <SectionHeading
             title="Monthly summary"
             subtitle="Current month at a glance"
           />
